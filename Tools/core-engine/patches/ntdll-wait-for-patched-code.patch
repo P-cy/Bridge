@@ -1,0 +1,31 @@
+--- a/dlls/ntdll/unix/virtual.c
++++ b/dlls/ntdll/unix/virtual.c
+@@ -4580,6 +4580,28 @@
+         mprotect_range( page, page_size, VPROT_EXEC, 0 );
+         ret = STATUS_SUCCESS;
+         goto done;
++    }
++
++    /* Bridge: overlays and other hooking code patch a function by making its page
++     * read-write for a moment. A thread that runs into the page meanwhile would
++     * crash the game, so give the page up to 100 ms to become executable again. */
++    if (err == EXCEPTION_EXECUTE_FAULT && (vprot & VPROT_COMMITTED) &&
++        (vprot & (VPROT_WRITE | VPROT_WRITECOPY)))
++    {
++        int i;
++        for (i = 0; i < 200; i++)
++        {
++            mutex_unlock( &virtual_mutex );
++            usleep( 500 );
++            mutex_lock( &virtual_mutex );
++            vprot = get_host_page_vprot( page );
++            if (get_unix_prot( vprot ) & PROT_EXEC)
++            {
++                ret = STATUS_SUCCESS;
++                goto done;
++            }
++            if (!(vprot & VPROT_COMMITTED)) break;
++        }
+     }
+ #endif
+ 

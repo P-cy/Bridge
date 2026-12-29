@@ -1,0 +1,47 @@
+name: Build Wine engine
+
+# Started by hand. Takes about an hour.
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Release to create, e.g. engine-cxwine-11.0-r2. Empty: build and test only.'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install compilers and headers
+        run: brew install mingw-w64 bison flex freetype gnutls sdl2-compat
+
+      - name: Build, test and package
+        run: Tools/core-engine/build-standard.sh "$RUNNER_TEMP/engine"
+
+      - name: Keep the result
+        uses: actions/upload-artifact@v4
+        with:
+          name: cxwine-11.0
+          path: ${{ runner.temp }}/engine/release/
+          retention-days: 7
+
+      - name: Publish
+        if: inputs.release_tag != ''
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.release_tag }}
+          name: Wine 11.0 engine (${{ inputs.release_tag }})
+          # Never "latest": the README's download button points at the latest release.
+          prerelease: true
+          body: |
+            The Wine engine that Bridge downloads during setup. You do not need to download it yourself.
+
+            Built from the LGPL Wine source in CrossOver 26.3.0, which is attached. Apple's D3DMetal is not included.
+          files: ${{ runner.temp }}/engine/release/*

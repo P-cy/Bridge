@@ -1,0 +1,13 @@
+{
+  "id": "spider-man-remastered",
+  "steamAppID": 1817070,
+  "name": "Marvel's Spider-Man Remastered",
+  "status": "experimental",
+  "recommendedBackend": "d3dmetal",
+  "metalFX": true,
+  "launchArguments": [],
+  "requiredRuntimes": ["vcrun2022"],
+  "presets": [],
+  "notes": "Untested by us. Turn ray tracing off on Macs with 16 GB.",
+  "notesTh": "เรายังไม่ได้ทดสอบ ถ้าแรม 16 GB ให้ปิด Ray Tracing"
+}

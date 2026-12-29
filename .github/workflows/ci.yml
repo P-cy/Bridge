@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Swift version
+        run: swift --version
+
+      - name: Run unit tests
+        run: swift test
+
+      - name: Check the commands in the READMEs
+        run: ./Tools/check-readme-commands.sh
+
+      - name: Package and verify macOS release artifacts
+        run: |
+          ./Tools/package-release.sh
+          hdiutil verify dist/Bridge-macOS.dmg
+          codesign --verify --strict dist/Bridge-macOS/Bridge.app
+
+      - name: Validate game recipes and anti-cheat database
+        run: |
+          python3 -c '
+          import glob, json
+
+          valid_status = {"verified", "playable", "experimental", "unsupported"}
+          valid_backends = {"d3dmetal", "dxmt", "dxvk", "wined3d"}
+          valid_runtimes = {"vcrun2022", "vcrun2022_x86"}
+
+          files = sorted(glob.glob("Sources/BridgeCore/Resources/recipes/*.json"))
+          assert files, "No recipe JSON files found"
+          seen_app_ids = set()
+          for path in files:
+              data = json.load(open(path, encoding="utf-8"))
+              for key in ("id", "steamAppID", "name", "status", "recommendedBackend"):
+                  assert key in data, f"{path} missing required field: {key}"
+              app_id = data["steamAppID"]
+              assert isinstance(app_id, int) and app_id > 0, f"{path} invalid steamAppID: {app_id}"
+              assert app_id not in seen_app_ids, f"Duplicate steamAppID {app_id} in {path}"
+              seen_app_ids.add(app_id)
+              status = data["status"]
+              backend = data["recommendedBackend"]
+              assert status in valid_status, f"{path} invalid status: {status}"
+              assert backend in valid_backends, f"{path} invalid backend: {backend}"
+              for rt in data.get("requiredRuntimes", []):
+                  assert rt in valid_runtimes, f"{path} unknown runtime: {rt}"
+
+          ac = json.load(open("Sources/BridgeCore/Resources/anticheat.json", encoding="utf-8"))
+          assert isinstance(ac, list) and len(ac) > 0, "anticheat.json must be a non-empty array"
+          for entry in ac:
+              for key in ("steamAppID", "name", "antiCheat", "blocksMacOS", "note"):
+                  assert key in entry, f"anticheat.json entry missing {key}"
+
+          print(f"Validated {len(files)} game recipes and {len(ac)} anti-cheat entries.")
+          '

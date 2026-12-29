@@ -1,0 +1,14 @@
+{
+  "id": "black-myth-wukong",
+  "steamAppID": 2358720,
+  "name": "Black Myth: Wukong",
+  "status": "experimental",
+  "recommendedBackend": "d3dmetal",
+  "metalFX": true,
+  "launchArguments": [],
+  "requiredRuntimes": [
+    "vcrun2022"
+  ],
+  "notes": "Untested by us. A very heavy game: use DLSS and low or medium shadows on Macs with 16 GB.",
+  "notesTh": "เรายังไม่ได้ทดสอบ เกมนี้กินเครื่องมาก ถ้าแรม 16 GB ให้เปิด DLSS และตั้งเงาต่ำหรือกลาง"
+}

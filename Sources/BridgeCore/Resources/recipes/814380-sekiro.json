@@ -1,0 +1,13 @@
+{
+  "id": "sekiro",
+  "steamAppID": 814380,
+  "name": "Sekiro: Shadows Die Twice",
+  "status": "experimental",
+  "recommendedBackend": "dxmt",
+  "metalFX": false,
+  "launchArguments": [],
+  "requiredRuntimes": ["vcrun2022"],
+  "presets": [],
+  "notes": "Untested by us. A DirectX 11 game.",
+  "notesTh": "เรายังไม่ได้ทดสอบ เป็นเกม DirectX 11"
+}

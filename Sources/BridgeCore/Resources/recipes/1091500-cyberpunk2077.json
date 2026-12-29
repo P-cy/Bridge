@@ -1,0 +1,16 @@
+{
+  "id": "cyberpunk2077",
+  "steamAppID": 1091500,
+  "name": "Cyberpunk 2077",
+  "status": "experimental",
+  "recommendedBackend": "d3dmetal",
+  "metalFX": true,
+  "launchArguments": [
+    "--launcher-skip"
+  ],
+  "requiredRuntimes": [
+    "vcrun2022"
+  ],
+  "notes": "Untested by us. Uses DirectX 12 with DLSS turned into MetalFX, and skips the REDlauncher.",
+  "notesTh": "เรายังไม่ได้ทดสอบ ใช้ DirectX 12 แปลง DLSS เป็น MetalFX และข้ามหน้า REDlauncher"
+}

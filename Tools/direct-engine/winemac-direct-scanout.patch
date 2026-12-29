@@ -1,0 +1,53 @@
+--- a/dlls/winemac.drv/cocoa_window.m
++++ b/dlls/winemac.drv/cocoa_window.m
+@@ -513,6 +513,26 @@
+     - (BOOL) wantsUpdateLayer
+     {
+         return YES /*!_everHadGLContext*/;
++    }
++
++    static BOOL bridge_direct_scanout_enabled(void)
++    {
++        static int cached = -1;
++        if (cached < 0)
++        {
++            const char *env = getenv("WINEMAC_DIRECT_SCANOUT");
++            cached = (env && env[0] == '1' && env[1] == '\0') ? 1 : 0;
++        }
++        return cached == 1;
++    }
++
++    - (void) clearCoveringLayersForDirectScanout
++    {
++        CALayer *layer = [self layer];
++        layer.contents = nil;
++        layer.backgroundColor = NULL;
++        [[self superview] layer].backgroundColor = NULL;
++        if (_metalView) [_metalView layer].opaque = YES;
+     }
+ 
+     - (void) updateLayer
+@@ -535,6 +555,13 @@
+         if (macdrv_v1_canvas_active(window))
+         {
+             layer.contents = nil;
++            return;
++        }
++
++        if (bridge_direct_scanout_enabled() && _metalView && !shapeImage && !window.usePerPixelAlpha)
++        {
++            [self clearCoveringLayersForDirectScanout];
++            [window windowDidDrawContent];
+             return;
+         }
+ 
+@@ -708,6 +735,9 @@
+         [self addSubview:view positioned:NSWindowBelow relativeTo:nil];
+         _metalView = view;
+ 
++        if (bridge_direct_scanout_enabled())
++            [self clearCoveringLayersForDirectScanout];
++
+         [(WineWindow*)self.window windowDidDrawContent];
+ 
+         return _metalView;

@@ -1,0 +1,65 @@
+[
+  {
+    "steamAppID": 1172470,
+    "name": "Apex Legends",
+    "antiCheat": "Easy Anti-Cheat",
+    "blocksMacOS": true,
+    "note": "Online multiplayer blocked on Wine/macOS."
+  },
+  {
+    "steamAppID": 578080,
+    "name": "PUBG: BATTLEGROUNDS",
+    "antiCheat": "BattlEye / Wellbia",
+    "blocksMacOS": true,
+    "note": "Kernel anti-cheat blocks Wine/macOS."
+  },
+  {
+    "steamAppID": 252490,
+    "name": "Rust",
+    "antiCheat": "Easy Anti-Cheat",
+    "blocksMacOS": true,
+    "note": "Official EAC servers block Wine; only non-EAC servers work."
+  },
+  {
+    "steamAppID": 359550,
+    "name": "Tom Clancy's Rainbow Six Siege",
+    "antiCheat": "BattlEye",
+    "blocksMacOS": true,
+    "note": "Kernel anti-cheat blocks Wine/macOS."
+  },
+  {
+    "steamAppID": 1085660,
+    "name": "Destiny 2",
+    "antiCheat": "BattlEye",
+    "blocksMacOS": true,
+    "note": "Blocked on Wine/macOS by Bungie policy."
+  },
+  {
+    "steamAppID": 1938090,
+    "name": "Call of Duty",
+    "antiCheat": "RICOCHET",
+    "blocksMacOS": true,
+    "note": "Kernel anti-cheat blocks Wine/macOS."
+  },
+  {
+    "steamAppID": 2073850,
+    "name": "THE FINALS",
+    "antiCheat": "Easy Anti-Cheat",
+    "blocksMacOS": true,
+    "note": "Blocked on Wine/macOS."
+  },
+  {
+    "steamAppID": 271590,
+    "name": "Grand Theft Auto V (Online)",
+    "antiCheat": "BattlEye",
+    "blocksMacOS": false,
+    "note": "GTA Online is blocked by BattlEye. Story mode does not need it, but we have not tested it."
+  },
+  {
+    "steamAppID": 1245620,
+    "name": "ELDEN RING (Online)",
+    "antiCheat": "Easy Anti-Cheat",
+    "blocksMacOS": false,
+    "note": "Online play is blocked by Easy Anti-Cheat. Offline play does not need it, but we have not tested it."
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "id": "hogwarts-legacy",
+  "steamAppID": 990080,
+  "name": "Hogwarts Legacy",
+  "status": "experimental",
+  "recommendedBackend": "d3dmetal",
+  "metalFX": true,
+  "launchArguments": [],
+  "requiredRuntimes": [
+    "vcrun2022"
+  ],
+  "notes": "Untested by us. A heavy DirectX 12 game. 16 GB of memory or more strongly recommended.",
+  "notesTh": "เรายังไม่ได้ทดสอบ เป็นเกม DirectX 12 ที่กินเครื่อง ควรมีแรม 16 GB ขึ้นไป"
+}

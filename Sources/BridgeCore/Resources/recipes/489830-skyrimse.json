@@ -1,0 +1,38 @@
+{
+  "id": "skyrimse",
+  "steamAppID": 489830,
+  "name": "Skyrim Special Edition",
+  "status": "verified",
+  "recommendedBackend": "d3dmetal",
+  "metalFX": false,
+  "launchArguments": [],
+  "requiredRuntimes": [
+    "vcrun2022"
+  ],
+  "savePath": {
+    "rootType": "myGames",
+    "subpath": "Skyrim Special Edition/Saves"
+  },
+  "presets": [
+    {
+      "id": "max-smooth",
+      "labelEn": "Max Smooth",
+      "labelTh": "ลื่นสุด",
+      "mkssVariant": "medium"
+    },
+    {
+      "id": "balanced",
+      "labelEn": "Balanced",
+      "labelTh": "สมดุล",
+      "mkssVariant": "high"
+    },
+    {
+      "id": "sharp",
+      "labelEn": "High Detail",
+      "labelTh": "ภาพสวย",
+      "mkssVariant": "ultra"
+    }
+  ],
+  "notes": "Playable. Includes a fix for a crash at startup and ready-made graphics settings.",
+  "notesTh": "เล่นได้ มีตัวแก้อาการเด้งตอนเปิดเกม และชุดกราฟิกสำเร็จให้เลือก"
+}

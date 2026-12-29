@@ -1,0 +1,3 @@
+import BridgeCLI
+
+BridgeCLI.main()

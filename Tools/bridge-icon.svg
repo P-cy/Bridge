@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Bridge App Icon</title>
+  <defs>
+    <linearGradient id="bg" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#272B34"/>
+      <stop offset="55%" stop-color="#14171D"/>
+      <stop offset="100%" stop-color="#0C0E12"/>
+    </linearGradient>
+    <linearGradient id="sapphire" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#5CB0FF"/>
+      <stop offset="100%" stop-color="#2480FA"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="54" fill="url(#bg)" stroke="#384152" stroke-width="2"/>
+  <g id="symbol" transform="translate(46 46) scale(0.64)">
+    <path fill="#F6F8FB" d="M 32 76 L 76 32 H 196 L 152 76 H 76 V 164 L 32 208 Z"/>
+    <path fill="#F6F8FB" d="M 224 180 L 180 224 H 60 L 104 180 H 180 V 92 L 224 48 Z"/>
+    <polygon fill="url(#sapphire)" points="128,92 164,128 128,164 92,128"/>
+  </g>
+</svg>

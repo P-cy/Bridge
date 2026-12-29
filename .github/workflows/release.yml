@@ -1,0 +1,41 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  # By hand: choose the tag, not a branch, under "Use workflow from".
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package-and-release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run unit tests
+        run: swift test
+
+      - name: Build and package Bridge-macOS.dmg and Bridge-macOS.zip
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          export BRIDGE_VERSION="$VERSION"
+          ./Tools/package-release.sh
+          cd dist
+          shasum -a 256 Bridge-macOS.dmg Bridge-macOS.zip > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          generate_release_notes: true
+          files: |
+            dist/Bridge-macOS.dmg
+            dist/Bridge-macOS.zip
+            dist/SHA256SUMS.txt

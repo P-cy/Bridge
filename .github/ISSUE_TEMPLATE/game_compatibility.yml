@@ -1,0 +1,36 @@
+name: Game Compatibility Report
+description: Report test results for a Windows game or request a new JSON recipe
+labels: ["compatibility"]
+body:
+  - type: input
+    id: game
+    attributes:
+      label: Game Name & Steam AppID
+      placeholder: e.g. Palworld (1623730)
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: Playability Status
+      options:
+        - Verified (smooth across extended sessions)
+        - Playable (runs well with minor adjustments)
+        - Runs with issues
+        - Does not launch / Blocked by anti-cheat
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Mac Model, Memory & macOS Version
+      placeholder: e.g. MacBook Air 15" M3 16 GB, macOS 26.7
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Configuration & Performance Notes
+      placeholder: Backend (D3DMetal or DXMT), resolution, upscaling mode, sustained FPS, and required runtimes (e.g. vcrun2022)
+    validations:
+      required: true

@@ -1,0 +1,41 @@
+Bridge Wine 11.0 engine (cxwine-11.0)
+
+1. Wine, from the CrossOver 26.3.0 source release. LGPL-2.1-or-later (COPYING.LIB).
+   https://media.codeweavers.com/pub/crossover/source/crossover-sources-26.3.0.tar.gz
+   Changed by Bridge on 2026-12-29: dlls/ntdll/unix/virtual.c, see
+   Tools/core-engine/patches in the repository below. The changed source and the
+   one generated header (include/distversion.h) are in
+   cxwine-11.0-source.tar.xz, attached to the same release.
+   Build script: https://github.com/P-cy/Bridge (Tools/core-engine/build-standard.sh)
+
+2. Runtime libraries in lib/, copied unmodified (except for install names and
+   signatures) from Gcenx's Wine 11.0_1 package, which builds them with MacPorts:
+   https://github.com/Gcenx/macOS_Wine_builds/releases/tag/11.0_1
+   MacPorts recipes, which name the exact source archives:
+   https://github.com/macports/macports-ports
+
+   GnuTLS 3.8.7            LGPL-2.1-or-later      https://www.gnupg.org/ftp/gcrypt/gnutls/
+   GNU gettext (libintl)   LGPL-2.1-or-later      https://ftp.gnu.org/gnu/gettext/
+   GNU libiconv            LGPL-2.1-or-later      https://ftp.gnu.org/gnu/libiconv/
+   libtasn1 4.20.0         LGPL-2.1-or-later      https://ftp.gnu.org/gnu/libtasn1/
+   GMP 6.3.0               LGPL-3.0-or-later      https://ftp.gnu.org/gnu/gmp/
+   Nettle                  LGPL-3.0-or-later      https://ftp.gnu.org/gnu/nettle/
+   libidn2 2.3.7           LGPL-3.0-or-later      https://ftp.gnu.org/gnu/libidn/
+   libunistring            LGPL-3.0-or-later      https://ftp.gnu.org/gnu/libunistring/
+   FreeType                FreeType License
+   SDL2, zlib              zlib license
+   MoltenVK 1.4.1          Apache-2.0
+   p11-kit, Zstandard      BSD-3-Clause
+   macports-legacy-support BSD
+   Brotli, libffi          MIT
+   bzip2 1.0.8             bzip2 license
+   libpng                  libpng license
+
+   The license texts are in licenses/. You may replace any of these libraries with
+   your own build: put it in lib/ under the same name. If a source link above stops
+   working, open an issue on the Bridge repository and we will supply the source.
+
+Portions of this software are copyright The FreeType Project (www.freetype.org).
+All rights reserved.
+
+Apple's Game Porting Toolkit and D3DMetal are not part of this archive.

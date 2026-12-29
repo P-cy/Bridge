@@ -1,0 +1,13 @@
+{
+  "id": "resident-evil-4",
+  "steamAppID": 2050650,
+  "name": "Resident Evil 4",
+  "status": "experimental",
+  "recommendedBackend": "d3dmetal",
+  "metalFX": false,
+  "launchArguments": [],
+  "requiredRuntimes": ["vcrun2022"],
+  "presets": [],
+  "notes": "Untested by us. Turn on FSR 2 in the game and keep textures at 2-3 GB on Macs with 16 GB.",
+  "notesTh": "เรายังไม่ได้ทดสอบ ให้เปิด FSR 2 ในเกม และตั้ง Texture ไว้ 2-3 GB ถ้าแรม 16 GB"
+}

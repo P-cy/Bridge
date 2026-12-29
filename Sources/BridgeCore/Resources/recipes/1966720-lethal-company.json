@@ -1,0 +1,14 @@
+{
+  "id": "lethal-company",
+  "steamAppID": 1966720,
+  "name": "Lethal Company",
+  "status": "experimental",
+  "recommendedBackend": "dxmt",
+  "metalFX": false,
+  "launchArguments": [],
+  "requiredRuntimes": [
+    "vcrun2022"
+  ],
+  "notes": "Untested by us. A small DirectX 11 game.",
+  "notesTh": "เรายังไม่ได้ทดสอบ เป็นเกม DirectX 11 ขนาดเล็ก"
+}

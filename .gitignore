@@ -1,0 +1,12 @@
+.build/
+dist/
+research/
+Creations/
+Mods/
+data/
+*.xcodeproj
+*.xcworkspace
+*.xcuserstate
+.DS_Store
+Thumbs.db
+__pycache__/

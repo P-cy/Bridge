@@ -1,0 +1,13 @@
+{
+  "id": "god-of-war",
+  "steamAppID": 1593500,
+  "name": "God of War",
+  "status": "experimental",
+  "recommendedBackend": "dxmt",
+  "metalFX": true,
+  "launchArguments": [],
+  "requiredRuntimes": ["vcrun2022"],
+  "presets": [],
+  "notes": "Untested by us. DirectX 11 with DLSS turned into MetalFX. 16 GB of memory recommended.",
+  "notesTh": "เรายังไม่ได้ทดสอบ ใช้ DirectX 11 แปลง DLSS เป็น MetalFX แนะนำแรม 16 GB"
+}

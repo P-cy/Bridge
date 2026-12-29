@@ -1,0 +1,16 @@
+{
+  "id": "gtav",
+  "steamAppID": 271590,
+  "name": "Grand Theft Auto V",
+  "status": "experimental",
+  "recommendedBackend": "dxmt",
+  "metalFX": false,
+  "launchArguments": [
+    "-nobattleye"
+  ],
+  "requiredRuntimes": [
+    "vcrun2022"
+  ],
+  "notes": "Untested by us. Story mode only: BattlEye blocks GTA Online on macOS.",
+  "notesTh": "เรายังไม่ได้ทดสอบ เล่นได้เฉพาะโหมดเนื้อเรื่อง เพราะ BattlEye ไม่รองรับ GTA Online บน macOS"
+}

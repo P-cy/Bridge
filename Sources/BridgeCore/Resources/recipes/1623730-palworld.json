@@ -1,0 +1,52 @@
+{
+  "id": "palworld",
+  "steamAppID": 1623730,
+  "name": "Palworld",
+  "status": "verified",
+  "recommendedBackend": "d3dmetal",
+  "metalFX": true,
+  "launchArguments": [
+    "-dx12"
+  ],
+  "requiredRuntimes": [
+    "vcrun2022"
+  ],
+  "savePath": {
+    "rootType": "localAppData",
+    "subpath": "Pal/Saved/SaveGames"
+  },
+  "vsyncSetting": {
+    "rootType": "localAppData",
+    "subpath": "Pal/Saved/Config/Windows",
+    "file": "GameUserSettings.ini",
+    "section": "/Script/Engine.GameUserSettings",
+    "key": "bUseVSync",
+    "trueValue": "True",
+    "falseValue": "False",
+    "frameLimitKey": "FrameRateLimit",
+    "uncappedValue": "0.000000",
+    "cappedValue": "60.000000"
+  },
+  "presets": [
+    {
+      "id": "max-smooth",
+      "labelEn": "Max Smooth",
+      "labelTh": "ลื่นสุด",
+      "mkssVariant": "dx12-max-smooth"
+    },
+    {
+      "id": "balanced",
+      "labelEn": "Balanced",
+      "labelTh": "สมดุล",
+      "mkssVariant": "dx12-smooth-pretty"
+    },
+    {
+      "id": "sharp",
+      "labelEn": "High Detail",
+      "labelTh": "ภาพสวย",
+      "mkssVariant": "dx12-sharp-60"
+    }
+  ],
+  "notes": "Playable. Includes ready-made graphics settings.",
+  "notesTh": "เล่นได้ มีชุดกราฟิกสำเร็จให้เลือก"
+}

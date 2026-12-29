@@ -1,0 +1,14 @@
+{
+  "id": "elden-ring",
+  "steamAppID": 1245620,
+  "name": "ELDEN RING",
+  "status": "experimental",
+  "recommendedBackend": "d3dmetal",
+  "metalFX": false,
+  "launchArguments": [],
+  "requiredRuntimes": [
+    "vcrun2022"
+  ],
+  "notes": "Untested by us. Play offline: Easy Anti-Cheat blocks online play on macOS.",
+  "notesTh": "เรายังไม่ได้ทดสอบ เล่นแบบออฟไลน์เท่านั้น เพราะ Easy Anti-Cheat ไม่รองรับบน macOS"
+}

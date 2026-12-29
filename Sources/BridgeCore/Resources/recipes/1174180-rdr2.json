@@ -1,0 +1,14 @@
+{
+  "id": "rdr2",
+  "steamAppID": 1174180,
+  "name": "Red Dead Redemption 2",
+  "status": "experimental",
+  "recommendedBackend": "d3dmetal",
+  "metalFX": true,
+  "launchArguments": [],
+  "requiredRuntimes": [
+    "vcrun2022"
+  ],
+  "notes": "Untested by us. Choose DirectX 12 in the game's settings.",
+  "notesTh": "เรายังไม่ได้ทดสอบ ให้เลือก DirectX 12 ในตั้งค่าของเกม"
+}

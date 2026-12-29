@@ -1,0 +1,31 @@
+name: Bug Report
+description: Report a problem with Bridge or a game (เขียนภาษาไทยได้)
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened? / เกิดอะไรขึ้น
+      description: Which game, what you clicked, and what you saw. / เกมอะไร กดอะไร แล้วเห็นอะไร
+    validations:
+      required: true
+  - type: input
+    id: mac
+    attributes:
+      label: Mac model and memory / รุ่นเครื่องและแรม
+      placeholder: e.g. MacBook Air 15" M3, 16 GB
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version / เวอร์ชัน macOS
+      placeholder: e.g. macOS 26.7
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Report from Bridge / รายงานจาก Bridge
+      description: Click "Copy Report" in Bridge.app or run `bridge report steam --copy` (usernames and home paths are stripped automatically). / กด คัดลอกรายงาน ใน Bridge แล้ววางตรงนี้
+      render: markdown

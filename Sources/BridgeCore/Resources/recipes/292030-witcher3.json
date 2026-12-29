@@ -1,0 +1,16 @@
+{
+  "id": "witcher3",
+  "steamAppID": 292030,
+  "name": "The Witcher 3: Wild Hunt",
+  "status": "experimental",
+  "recommendedBackend": "dxmt",
+  "metalFX": false,
+  "launchArguments": [
+    "--launcher-skip"
+  ],
+  "requiredRuntimes": [
+    "vcrun2022"
+  ],
+  "notes": "Untested by us. Starts the DirectX 11 version.",
+  "notesTh": "เรายังไม่ได้ทดสอบ เปิดด้วย DirectX 11"
+}
