@@ -28,9 +28,15 @@
   <strong>English</strong> · <a href="docs/README.th.md">ภาษาไทย</a> · <a href="https://github.com/P-cy/Bridge/releases">Releases</a> · <a href="CONTRIBUTING.md">Contributing</a>
 </p>
 
+<p align="center">
+  <img src="docs/images/bridge.gif" alt="Choosing a game in Bridge and opening its picture settings" width="880" />
+  <br />
+  <sub>The real app, with made-up sample games.</sub>
+</p>
+
 ---
 
-Bridge is a native macOS app (`Bridge.app`) and CLI (`bridge`) for playing Windows games on Apple Silicon Macs using Wine 11, DXMT, and Apple's D3DMetal.
+Bridge is a native macOS app (`Bridge.app`) and CLI (`bridge`) for playing Windows games on Apple Silicon Macs using Wine 11, DXMT, and Apple's D3DMetal. Its Wine is built from the source code that [CodeWeavers](https://www.codeweavers.com) publishes for [CrossOver](https://www.codeweavers.com/crossover).
 
 When you click **Play**, Bridge starts the game, waits for it to launch, and then quits, leaving only a small helper that closes Steam after your game. Steam runs without its store and library windows, its web pages get background priority while you play, and it closes by itself once Steam Cloud has had time to sync.
 
@@ -91,6 +97,10 @@ cd Bridge
 4. Pick a game and click **Play**. Click **Picture** first if you want to change its graphics. Bridge closes itself once the game is running. If the game crashes, open Bridge again, click the gear and choose **Copy Report**.
 
 The first time you play, macOS may ask about the microphone and devices on your network. Both come from Steam and some games. You can choose **Don't Allow** and still play online.
+
+<p align="center">
+  <img src="docs/images/picture-panel.png" alt="The Picture panel with quality levels, fine-tuning and frame rate switches" width="720" />
+</p>
 
 If a game has an update, click **Open Steam**, let it download, then click **Close Steam** before you play.
 
@@ -208,6 +218,20 @@ Drop a `.json` file into `~/Library/Application Support/Bridge/Recipes/` to test
 - [MKSS Per-Game Tuning](docs/mkss.md)
 - [Skyrim SE Crash Analysis](docs/skyrim-d3dmetal.md)
 - [Third-Party Licenses](THIRD_PARTY_LICENSES.md) · [Changelog](CHANGELOG.md) · [Security Policy](SECURITY.md)
+
+## Support Wine
+
+Bridge exists because of other people's work, most of all [CodeWeavers](https://www.codeweavers.com). They are a major contributor to Wine, they do much of the work that makes it run on a Mac, and they pay for it by selling [CrossOver](https://www.codeweavers.com/crossover).
+
+**If you can afford CrossOver, please buy it.** It has a free trial, real customer support, and far more tested games than Bridge. Bridge is a free hobby project. It does not include the CrossOver app, sells nothing, and has no ads or affiliate links.
+
+Thanks also to:
+
+- [Wine](https://www.winehq.org) and everyone who contributes to it ([donate](https://www.winehq.org/donate))
+- [DXMT](https://github.com/3Shain/dxmt) by 3Shain, which runs DirectX 10 and 11 on Metal
+- [Gcenx](https://github.com/Gcenx), who packages the Game Porting Toolkit
+
+Problems in Bridge belong in [Bridge's issues](https://github.com/P-cy/Bridge/issues). Please do not send them to CodeWeavers or Wine.
 
 ## License
 

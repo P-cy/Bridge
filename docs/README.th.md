@@ -20,9 +20,15 @@
   <a href="../README.md">English</a> · <strong>ภาษาไทย</strong> · <a href="https://github.com/P-cy/Bridge/releases">หน้า Releases</a> · <a href="../CONTRIBUTING.md">วิธีร่วมพัฒนา</a>
 </p>
 
+<p align="center">
+  <img src="images/bridge.gif" alt="เลือกเกมใน Bridge แล้วเปิดหน้าปรับภาพ" width="880" />
+  <br />
+  <sub>หน้าตาแอปจริง ส่วนเกมในภาพเป็นเกมสมมติ</sub>
+</p>
+
 ---
 
-Bridge เป็นแอปเนทีฟสำหรับ macOS (`Bridge.app`) พร้อมเครื่องมือบรรทัดคำสั่ง (`bridge`) สำหรับรันเกม Windows บน Mac ชิป Apple Silicon ผ่าน Wine 11, DXMT และ Apple D3DMetal
+Bridge เป็นแอปเนทีฟสำหรับ macOS (`Bridge.app`) พร้อมเครื่องมือบรรทัดคำสั่ง (`bridge`) สำหรับรันเกม Windows บน Mac ชิป Apple Silicon ผ่าน Wine 11, DXMT และ Apple D3DMetal โดยตัว Wine สร้างจากซอร์สโค้ดของ [CrossOver](https://www.codeweavers.com/crossover) ที่ [CodeWeavers](https://www.codeweavers.com) เปิดเผยไว้
 
 เมื่อกด **เล่น** Bridge จะรอให้เกมเริ่มทำงานแล้วปิดตัวเอง เหลือแค่ตัวช่วยเล็กๆ ที่คอยปิด Steam หลังเลิกเล่น Steam จะรันแบบเงียบโดยไม่เปิดหน้าร้านค้า ลดความสำคัญของ `steamwebhelper` ระหว่างเล่น และปิดตัวเองหลังจากออกจากเกมเพื่อให้ Steam Cloud ซิงก์เซฟได้ครบ
 
@@ -134,6 +140,16 @@ bridge snapshot save steam golden         # สำรองการตั้ง
 ```
 
 ข้อมูลทั้งหมดของ Bridge จัดเก็บไว้ใน `~/Library/Application Support/Bridge/`
+
+## สนับสนุน Wine
+
+Bridge เกิดขึ้นได้เพราะงานของคนอื่น โดยเฉพาะ [CodeWeavers](https://www.codeweavers.com) ที่ร่วมพัฒนา Wine เป็นรายสำคัญ และลงแรงมากเพื่อให้มันใช้บน Mac ได้ เงินที่ใช้ทำงานนี้มาจากการขาย [CrossOver](https://www.codeweavers.com/crossover)
+
+**ถ้าซื้อ CrossOver ไหว อยากให้ซื้อ** มีให้ลองฟรี มีทีมช่วยเหลือจริง และทดสอบเกมมาเยอะกว่า Bridge มาก ส่วน Bridge เป็นงานอดิเรกที่แจกฟรี ไม่มีแอป CrossOver อยู่ข้างใน ไม่ขายอะไร ไม่มีโฆษณาหรือลิงก์ค่าคอมมิชชัน
+
+ขอบคุณ [Wine](https://www.winehq.org) และผู้ร่วมพัฒนาทุกคน ([บริจาค](https://www.winehq.org/donate)), [DXMT](https://github.com/3Shain/dxmt) โดย 3Shain และ [Gcenx](https://github.com/Gcenx) ที่จัดแพ็กเกจ Game Porting Toolkit
+
+ถ้า Bridge มีปัญหา ให้แจ้งที่ [หน้า Issues ของ Bridge](https://github.com/P-cy/Bridge/issues) อย่าส่งไปที่ CodeWeavers หรือ Wine
 
 ## สัญญาอนุญาต
 
